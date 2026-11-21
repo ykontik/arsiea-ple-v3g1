@@ -1,0 +1,42 @@
+cc-opus-v2
+Copyright 2026 the cc-opus-v2 contributors
+
+This product includes software from the PLE competition kit
+(https://github.com/google-research/ple), Copyright 2026 Google LLC,
+licensed under the Apache License, Version 2.0.
+
+This entry is itself a rebuild of this project's own draft1 entry,
+"cc-opus" (same repository, cc-opus/ -- not modified in place), per
+DOTU_STRUCTURAL_HARNESS.md and from-imac/REVIEW_CC_OPUS_DRAFT1.md.
+
+Files carried over from that kit's sample submissions, MODIFIED (not a
+verbatim copy -- see each file's own header comment for exactly what
+changed):
+
+- taskbridge.py -- based on sample_submissions/taskbridge.py (also carried,
+  modified the same way, by this entry's own draft1). The only changes from
+  the kit's own file are `_SECRET_ENV_VARS` and `_redact_secrets`, and the
+  `_redact_secrets` call in `pump_err`, which scrub credential values out of
+  subprocess stderr before it reaches a log line. draft1's own
+  `_SECRET_ENV_VARS` list is extended here (draft1 review m2) with
+  `MODEL_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, and
+  `MODEL_PROXY_KEY`.
+- task_mcp.py -- based on sample_submissions/agy-gemini/task_mcp.py (by way
+  of this entry's own draft1): the `shell`, `read_file`, `write_file`, and
+  `edit_file` tools and the JSON-RPC stdio server loop are carried over
+  essentially unchanged. `list_app_tools`, `describe_app_tool`, and
+  `call_app_tool` are this project's own additions (first added in draft1;
+  `describe_app_tool` and the compacting of `list_app_tools` are new in this
+  entry, draft1 review M4), proxying the task's own MCP servers through
+  this one stdio bridge instead of registering them natively in the wrapped
+  CLI's `--mcp-config`.
+
+Everything else -- serve.py, pfu.py, submission.yaml, install.sh,
+prompts/*.md, lessons.json, requirements.txt, tests/test_pfu.py, this NOTICE
+and the accompanying README.md -- is original work for cc-opus-v2, though
+serve.py's overall shape (a per-task scratch home directory, a resume-on-
+failure loop, parsing the wrapped CLI's event stream into the serve
+protocol's `log`/`usage`/`done` messages) follows the pattern of
+sample_submissions/agy-gemini/serve.py and sample_submissions/pi-opus/
+harness.py from the same kit, also Copyright 2026 Google LLC, Apache-2.0,
+same as draft1.

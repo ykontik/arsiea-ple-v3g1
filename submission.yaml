@@ -1,0 +1,25 @@
+name: cc-opus-v3g1
+model_api: google-cloud/claude-opus-5-5
+install: bash {src}/install.sh
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  # Documents the intended reasoning level. serve.py deliberately does NOT
+  # pass --effort (or set any effort-related env var) to claude while this
+  # is "max" (its default) -- see the EFFORT comment in serve.py and
+  # README.md's "Effort" section before changing it. docs/models.md: with
+  # no reasoning level requested at all, the gateway already defaults
+  # Claude to "max"; passing an explicit thinking parameter risks Opus
+  # 5.5's own 400 on an explicit thinking budget (same page).
+  EFFORT: "max"
+  # Controlled-experiment mode switch (DOTU_STRUCTURAL_HARNESS.md section 4):
+  # "struct" (default; every PFU stage enforced by harness code -- the S
+  # arm), "text" (the PFU procedure appended as prompt text only, one
+  # session -- the T arm), "off" (draft1 behaviour, a generic discipline
+  # prompt only -- the N arm). Left at the default for a normal submission;
+  # set only when deliberately running a comparison. v3 (DESIGN_V3_A_G.md):
+  # "v3a" (variant A: one Worker on the N base, extraction, time/dollar caps,
+  # wrap-up, deliverable gate) and "v3g" (A plus a fresh Verifier whose
+  # findings count only with harness-checked evidence, one Correction, and a
+  # rollback on regression). This entry (v3g.1, V3_VERSION 3.0.1) runs "v3g":
+  # the mode that produced its dev29 artifacts (17-18.11.2026).
+  PFU_MODE: "v3g"
